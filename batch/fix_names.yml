@@ -1,0 +1,32 @@
+name: Fix Trailing Space Folder Name
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename-folder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Rename folder without trailing space
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          OLD_PATH="Standard DHTML C/WebView2 Lite - 32bit "
+          NEW_PATH="Standard DHTML C/WebView2 Lite - 32bit"
+
+          if git ls-files --error-unmatch "$OLD_PATH" >/dev/null 2>&1 || [ -d "$OLD_PATH" ]; then
+            git mv "$OLD_PATH" "$NEW_PATH"
+            git commit -m "Remove trailing space from Standard DHTML C/WebView2 Lite - 32bit"
+            git push
+          else
+            echo "Path not found: '$OLD_PATH'"
+            exit 1
+          fi
